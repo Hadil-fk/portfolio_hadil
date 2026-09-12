@@ -46,9 +46,10 @@ export const projects: Project[] = [
   id: "portfolio",
   name: "Personal Portfolio",
   category: ["Web"],
+  preview:"/video/portfolio.mp4",
   description: "A cinematic, circuit-board themed portfolio built with React, TypeScript, and Framer Motion — featuring boot-sequence animations, 3D carousels, and interactive project showcases.",
   technologies: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-  demo: "https://your-portfolio-url.com",
-  github: "https://github.com/your-username/portfolio-repo",
+  demo: "https://portfoliohadil.vercel.app/",
+  github: "https://github.com/Hadil-fk/portfolio_hadil",
 }
 ];
