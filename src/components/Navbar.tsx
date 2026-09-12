@@ -1,10 +1,10 @@
 import { memo, useCallback, useEffect, useState } from "react";
-import { Menu, X, Cpu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const links = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#journey", label: "Journey" },
+  { href: "#expertise", label: "Expertise" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#process", label: "Process" },
@@ -15,6 +15,7 @@ const links = [
 function NavbarImpl() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
     let raf = 0;
@@ -32,24 +33,82 @@ function NavbarImpl() {
     };
   }, []);
 
+  useEffect(() => {
+    const sectionIds = links.map((link) => link.href.slice(1));
+    const observedSections = new Set<HTMLElement>();
+
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible?.target.id) {
+          setActiveSection(visible.target.id);
+        }
+      },
+      {
+        rootMargin: "-30% 0px -50% 0px",
+        threshold: [0.1, 0.35, 0.65],
+      },
+    );
+
+    const observeAvailableSections = () => {
+      sectionIds.forEach((id) => {
+        const section = document.getElementById(id);
+        if (!section || observedSections.has(section)) return;
+        observer.observe(section);
+        observedSections.add(section);
+      });
+    };
+
+    observeAvailableSections();
+
+    const mutationObserver = new MutationObserver(observeAvailableSections);
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+    };
+  }, []);
+
   const close = useCallback(() => setOpen(false), []);
+  const getLinkClass = useCallback(
+    (href: string) => {
+      const active = activeSection === href.slice(1);
+      return (
+        "rounded-md px-3 py-2 text-sm transition-colors " +
+        (active
+          ? "bg-cyan/10 text-cyan"
+          : "text-muted-foreground hover:bg-surface hover:text-foreground")
+      );
+    },
+    [activeSection],
+  );
 
   return (
     <header
       className={
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300 " +
-        (scrolled
-          ? "border-b border-border/60 bg-background/70 backdrop-blur-xl"
-          : "bg-transparent")
+        "fixed inset-x-0 top-3 z-50 px-3 transition-all duration-300 " +
+        (scrolled ? "translate-y-0" : "")
       }
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:py-4">
-        <a href="#home" className="flex items-center gap-2 font-mono text-sm">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-surface text-cyan">
-            <Cpu size={16} />
+      <div className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-border/70 bg-background/75 px-4 py-2.5 shadow-card backdrop-blur-xl sm:py-3">
+        <a href="#home" className="group flex items-center gap-2.5">
+          <span className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-cyan/25 bg-surface/80 shadow-[0_0_18px_-8px_var(--cyan-glow)] transition-shadow duration-300 group-hover:shadow-[0_0_24px_-6px_var(--cyan-glow)]">
+            <img
+              src="/logo2.png"
+              alt="Hadil Fekih logo"
+              className="h-full w-full object-contain p-1"
+            />
           </span>
-          <span className="tracking-wider text-foreground">
-            hadil<span className="text-cyan">.dev</span>
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-sm font-semibold tracking-wide text-foreground">
+              Hadil<span className="text-cyan"> Fekih</span>
+            </span>
           </span>
         </a>
 
@@ -58,7 +117,8 @@ function NavbarImpl() {
             <a
               key={l.href}
               href={l.href}
-              className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+              onClick={() => setActiveSection(l.href.slice(1))}
+              className={getLinkClass(l.href)}
             >
               {l.label}
             </a>
@@ -82,14 +142,17 @@ function NavbarImpl() {
       </div>
 
       {open ? (
-        <div className="border-t border-border/60 bg-background/95 backdrop-blur-xl md:hidden">
-          <nav className="mx-auto flex max-w-6xl flex-col px-4 py-3">
+        <div className="mx-auto mt-2 max-w-6xl overflow-hidden rounded-2xl border border-border/70 bg-background/95 shadow-card backdrop-blur-xl md:hidden">
+          <nav className="flex flex-col px-2 py-3">
             {links.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
-                onClick={close}
-                className="rounded-md px-3 py-3 text-sm text-muted-foreground hover:bg-surface hover:text-foreground"
+                onClick={() => {
+                  setActiveSection(l.href.slice(1));
+                  close();
+                }}
+                className={getLinkClass(l.href) + " py-3"}
               >
                 {l.label}
               </a>

@@ -4,14 +4,14 @@ import { SectionTitle } from "../components/SectionTitle";
 import { ProjectCard } from "../components/ProjectCard";
 import { projects } from "../data/projects";
 
-const filters = ["All", "Mobile", "IoT", "Web"] as const;
+const filters = ["All", "Mobile", "IoT", "Web", "AI"] as const;
 type Filter = (typeof filters)[number];
 
 function ProjectsImpl() {
   const [filter, setFilter] = useState<Filter>("All");
 
   const visible = useMemo(
-    () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
+    () => (filter === "All" ? projects : projects.filter((p) => p.category.includes(filter))),
     [filter],
   );
 

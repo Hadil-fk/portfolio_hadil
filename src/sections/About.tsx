@@ -1,47 +1,58 @@
 import { memo } from "react";
-import { GraduationCap, MapPin, CalendarDays } from "lucide-react";
+import { CalendarDays, GraduationCap, MapPin, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { SectionTitle } from "../components/SectionTitle";
 
 const facts = [
-  { icon: GraduationCap, label: "Education", value: "Bachelor's in Computer Engineering" },
+  { icon: GraduationCap, label: "Education", value: "Licence in Computer Systems" },
   { icon: MapPin, label: "Institution", value: "ISITCom Sousse" },
   { icon: CalendarDays, label: "Graduation", value: "2025 / 2026" },
 ];
 
 function AboutImpl() {
   return (
-    <section id="about" className="relative py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-4">
+    <section id="about" className="relative overflow-hidden py-24 sm:py-28">
+      <div className="pointer-events-none absolute -left-24 top-24 h-64 w-64 rounded-full bg-cyan/10 blur-3xl" />
+      <div className="pointer-events-none absolute right-0 top-1/2 h-px w-1/2 bg-gradient-to-r from-cyan/25 to-transparent" />
+
+      <div className="relative mx-auto max-w-6xl px-4">
         <SectionTitle
-          eyebrow="About"
-          title="Where code meets hardware"
-          description="A Computer Engineering graduate blending software craft with the physical world."
+          eyebrow="About Me"
+          title="Curious. Practical. Always Building."
+          description="A Computer Systems graduate with a passion for technology, learning, and turning ideas into real-world projects."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-stretch">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.5 }}
-            className="glass rounded-2xl p-6 sm:p-8"
+            className="glass relative overflow-hidden rounded-2xl p-6 sm:p-8"
           >
-            <p className="text-base leading-relaxed text-foreground/90 sm:text-lg">
-              I am a Computer Engineering graduate from{" "}
-              <span className="text-cyan">ISITCom Sousse</span>, specialized in{" "}
-              IoT and Embedded Systems.
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              I enjoy developing software applications, embedded solutions, and
-              technology-driven projects that solve real-world problems — from
-              full-stack apps to sensor-driven devices talking over MQTT.
-            </p>
+            <div className="pointer-events-none absolute inset-0 grid-bg opacity-20" />
+            <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-cyan/10 blur-3xl" />
+            <div className="relative">
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan/30 bg-cyan/10 text-cyan">
+                <Sparkles size={19} />
+              </div>
 
-            <blockquote className="mt-6 rounded-xl border-l-2 border-cyan/60 bg-surface/60 px-4 py-3 font-mono text-sm text-foreground/90">
-              "I build software solutions and intelligent systems by combining
-              programming, embedded technologies, and innovative ideas."
-            </blockquote>
+              <p className="mt-8 max-w-2xl text-xl font-medium leading-relaxed text-foreground sm:text-2xl">
+                I enjoy learning by building, experimenting with new technologies, and turning
+                ideas into practical projects.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-2">
+                {["Learn", "Experiment", "Build"].map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-md border border-border bg-background/35 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-muted-foreground"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
           </motion.div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
@@ -52,8 +63,8 @@ function AboutImpl() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="glass flex items-start gap-4 rounded-2xl p-5"
-              >
+                className="glass flex items-start gap-4 rounded-2xl p-5 transition-transform hover:-translate-y-1"
+               >
                 <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cyan/30 bg-cyan/10 text-cyan">
                   <f.icon size={18} />
                 </div>

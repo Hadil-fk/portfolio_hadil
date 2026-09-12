@@ -1,106 +1,185 @@
-import { memo, useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Download, Mail, Terminal } from "lucide-react";
+import { memo, useRef, useState, type MouseEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Download, Mail } from "lucide-react";
 
-const bootLines = [
-  "$ initializing portfolio...",
-  "$ loading projects... ok",
-  "$ loading skills... ok",
-  "$ mounting embedded modules... ok",
-  "$ system ready ✓",
-];
+type HeroProps = {
+  bootComplete?: boolean;
+};
 
-function useTypedBoot() {
-  const [lines, setLines] = useState<string[]>([]);
-  const [current, setCurrent] = useState("");
+const flickerVariants = {
+  hidden: { opacity: 0.9 },
+  visible: {
+    opacity: [0.9, 1, 0.92, 1],
+    transition: { duration: 0.45, ease: "easeOut" },
+  },
+};
 
-  useEffect(() => {
-    let i = 0;
-    let j = 0;
-    let cancelled = false;
-    const tick = () => {
-      if (cancelled) return;
-      if (i >= bootLines.length) return;
-      const target = bootLines[i];
-      if (j <= target.length) {
-        setCurrent(target.slice(0, j));
-        j++;
-        setTimeout(tick, 22);
-      } else {
-        setLines((l) => [...l, target]);
-        setCurrent("");
-        i++;
-        j = 0;
-        setTimeout(tick, 220);
-      }
-    };
-    const start = setTimeout(tick, 400);
-    return () => {
-      cancelled = true;
-      clearTimeout(start);
-    };
-  }, []);
+const nameVariants = {
+  hidden: { clipPath: "inset(0 100% 0 0)", opacity: 0.8 },
+  visible: {
+    clipPath: "inset(0 0% 0 0)",
+    opacity: 1,
+    textShadow: ["0 0 0 transparent", "0 0 18px var(--cyan-glow)", "0 0 0 transparent"],
+    transition: {
+      clipPath: { duration: 0.45, delay: 0.1, ease: "easeOut" },
+      opacity: { duration: 0.45, delay: 0.1, ease: "easeOut" },
+      textShadow: { duration: 0.28, delay: 0.55, ease: "easeOut" },
+    },
+  },
+};
 
-  return { lines, current };
+const descriptionVariants = {
+  hidden: {},
+  visible: {
+    transition: { delayChildren: 0.55, staggerChildren: 0.04 },
+  },
+};
+
+const wordVariants = {
+  hidden: { opacity: 0, filter: "blur(8px)", y: 4 },
+  visible: {
+    opacity: 1,
+    filter: "blur(0px)",
+    y: 0,
+    transition: { duration: 0.32, ease: "easeOut" },
+  },
+};
+
+const photoVariants = {
+  hidden: { clipPath: "circle(0% at 50% 50%)", opacity: 0 },
+  visible: {
+    clipPath: "circle(75% at 50% 50%)",
+    opacity: 1,
+    boxShadow: "var(--shadow-glow)",
+    transition: {
+      clipPath: { duration: 0.55, delay: 0.7, ease: "easeOut" },
+      opacity: { duration: 0.35, delay: 0.7, ease: "easeOut" },
+      boxShadow: { duration: 0.55, delay: 0.7, ease: "easeOut" },
+    },
+  },
+};
+
+const ctaVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, delay: 1.2, ease: "easeOut" } },
+};
+
+function WordReveal({ text, className = "" }: { text: string; className?: string }) {
+  return (
+    <motion.span className={className} variants={wordVariants}>
+      {text}
+    </motion.span>
+  );
 }
 
-function HeroImpl() {
-  const { lines, current } = useTypedBoot();
+function HeroImpl({ bootComplete: bootCompleteProp = true }: HeroProps) {
+  const reducedMotion = useReducedMotion();
+  const bootComplete = Boolean(reducedMotion || bootCompleteProp);
+  const photoRef = useRef<HTMLDivElement | null>(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
+    const photo = photoRef.current;
+    if (!photo || reducedMotion) return;
+
+    const rect = photo.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: Number((y * -4).toFixed(2)), y: Number((x * 4).toFixed(2)) });
+  };
+
+  const handleMouseLeave = () => setTilt({ x: 0, y: 0 });
+
+  const simpleReveal = reducedMotion
+    ? {
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { duration: 0.2 } },
+      }
+    : undefined;
 
   return (
     <section
       id="home"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pt-24"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pt-28 sm:pt-24"
     >
       <div className="pointer-events-none absolute inset-0 grid-bg opacity-40" />
-      <div className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-cyan/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-16 top-24 h-80 w-80 rounded-full bg-primary/20 blur-3xl" />
+      <motion.div
+        className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-cyan/20 blur-3xl"
+        animate={{ opacity: bootComplete ? 1 : 0.1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      />
+      <motion.div
+        className="pointer-events-none absolute -right-16 top-24 h-80 w-80 rounded-full bg-primary/20 blur-3xl"
+        animate={{ opacity: bootComplete ? 1 : 0.1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      />
 
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+      <motion.div
+        variants={flickerVariants}
+        initial="hidden"
+        animate={bootComplete ? "visible" : "hidden"}
+        className="relative mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"
+      >
         <div>
+          <div className="flex flex-col-reverse gap-8 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <motion.h1
+                variants={simpleReveal ?? nameVariants}
+                initial="hidden"
+                animate={bootComplete ? "visible" : "hidden"}
+                className="relative text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl"
+              >
+                Hi, I'm <span className="text-gradient">Hadil Fekih</span>
+                {!reducedMotion && (
+                  <motion.span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-px bg-cyan shadow-[0_0_12px_var(--cyan-glow)]"
+                    initial={{ opacity: 0, x: "0%" }}
+                    animate={
+                      bootComplete ? { opacity: [0, 1, 0], x: ["0%", "100%"] } : { opacity: 0 }
+                    }
+                    transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
+                  />
+                )}
+              </motion.h1>
+
+              <motion.p
+                variants={simpleReveal ?? descriptionVariants}
+                initial="hidden"
+                animate={bootComplete ? "visible" : "hidden"}
+                className="mt-4 text-lg text-foreground/90 sm:text-xl"
+              >
+                <WordReveal text="Full-Stack" /> <WordReveal text="Developer" /> {" · "}
+                <WordReveal text="Web" className="text-cyan" />{" "}
+                <WordReveal text="&" className="text-cyan" />{" "}
+                <WordReveal text="Mobile" className="text-cyan" /> {" · "}
+                <WordReveal text="IoT" className="text-cyan" />{" "}
+                <WordReveal text="&" className="text-cyan" />{" "}
+                <WordReveal text="Embedded" className="text-cyan" />{" "}
+                <WordReveal text="Systems" className="text-cyan" />
+              </motion.p>
+
+              <motion.p
+                variants={simpleReveal ?? descriptionVariants}
+                initial="hidden"
+                animate={bootComplete ? "visible" : "hidden"}
+                className="mt-4 max-w-xl text-base text-muted-foreground"
+              >
+                {"I develop software applications and embedded solutions while exploring innovative technologies that bridge code and hardware."
+                  .split(" ")
+                  .map((word, index) => (
+                    <span key={`${word}-${index}`}>
+                      <WordReveal text={word} />{" "}
+                    </span>
+                  ))}
+              </motion.p>
+            </div>
+          </div>
+
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-surface/60 px-3 py-1 font-mono text-xs text-cyan"
-          >
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan" />
-            available for opportunities · 2026
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05 }}
-            className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl"
-          >
-            Hi, I'm <span className="text-gradient">Hadil Fekih</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="mt-4 text-lg text-foreground/90 sm:text-xl"
-          >
-            Computer Engineering Graduate ·{" "}
-            <span className="text-cyan">Specialized in IoT & Embedded Systems</span>
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-4 max-w-xl text-base text-muted-foreground"
-          >
-            I develop software applications and embedded solutions while exploring
-            innovative technologies that bridge code and hardware.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35 }}
+            variants={simpleReveal ?? ctaVariants}
+            initial="hidden"
+            animate={bootComplete ? "visible" : "hidden"}
             className="mt-8 flex flex-wrap gap-3"
           >
             <a
@@ -108,13 +187,10 @@ function HeroImpl() {
               className="group inline-flex items-center gap-2 rounded-lg bg-cyan px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 glow-ring"
             >
               View Projects
-              <ArrowRight
-                size={16}
-                className="transition-transform group-hover:translate-x-0.5"
-              />
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
             </a>
             <a
-              href="/cv-hadil-fekih.pdf"
+              href="/CV_Hadil_Fekih.pdf"
               download
               className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface-2"
             >
@@ -129,42 +205,34 @@ function HeroImpl() {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="glass overflow-hidden rounded-2xl"
-          style={{ contain: "layout paint" }}
-        >
-          <div className="flex items-center gap-2 border-b border-border bg-surface/70 px-4 py-2.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-yellow-500/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-green-500/70" />
-            <div className="ml-3 flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-              <Terminal size={12} /> hadil@lab: ~/portfolio
-            </div>
-          </div>
-          <div className="min-h-[280px] px-5 py-4 font-mono text-sm leading-relaxed">
-            {lines.map((l, i) => (
-              <div key={i} className="text-foreground/90">
-                <span className="text-cyan">{l.split(" ")[0]}</span>{" "}
-                {l.substring(l.indexOf(" ") + 1)}
-              </div>
-            ))}
-            {current ? (
-              <div className="text-foreground/90">
-                <span className="text-cyan">{current.split(" ")[0]}</span>{" "}
-                {current.substring(current.indexOf(" ") + 1)}
-                <span className="caret" />
-              </div>
-            ) : (
-              <div>
-                <span className="text-cyan">$</span> _<span className="caret" />
-              </div>
+        <div className="flex items-center justify-center lg:justify-self-center lg:self-center [perspective:1000px]">
+          <motion.div
+            ref={photoRef}
+            variants={simpleReveal ?? photoVariants}
+            initial="hidden"
+            animate={[bootComplete ? "visible" : "hidden", { rotateX: tilt.x, rotateY: tilt.y }]}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            className="relative flex h-56 w-56 shrink-0 items-center justify-center overflow-hidden rounded-full border border-cyan/30 bg-surface shadow-card glow-ring [transform-style:preserve-3d] sm:h-64 sm:w-64 lg:h-72 lg:w-72"
+          >
+            <img
+              src="/hadilph.jpg"
+              alt="Hadil Fekih"
+              className="h-full w-full object-cover object-center"
+              loading="eager"
+            />
+            {!reducedMotion && (
+              <motion.span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-full border-2 border-transparent border-r-cyan border-t-cyan"
+                initial={{ opacity: 0, rotate: -45 }}
+                animate={bootComplete ? { opacity: [0, 1, 0], rotate: 315 } : { opacity: 0 }}
+                transition={{ duration: 0.55, delay: 0.7, ease: "easeOut" }}
+              />
             )}
-          </div>
-        </motion.div>
-      </div>
+          </motion.div>
+        </div>
+      </motion.div>
     </section>
   );
 }

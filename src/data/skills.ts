@@ -1,29 +1,25 @@
 export type SkillCategory = {
   title: string;
-  icon: "Code2" | "Globe" | "Smartphone" | "Cpu" | "Database" | "Wrench";
+  icon: "Code2" | "Database" | "Wrench";
   skills: string[];
+};
+
+export type Tech = {
+  name: string;
+  kind: string;
+  category: string;
 };
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Programming",
+    title: "Languages",
     icon: "Code2",
-    skills: ["C", "Python", "Java", "JavaScript", "TypeScript"],
+    skills: ["Python", "HTML", "CSS", "JavaScript", "Java", "PHP", "TypeScript"],
   },
   {
-    title: "Web Development",
-    icon: "Globe",
-    skills: ["React", "Node.js", "Express", "HTML/CSS", "Tailwind CSS"],
-  },
-  {
-    title: "Mobile Development",
-    icon: "Smartphone",
-    skills: ["Flutter", "Android Studio"],
-  },
-  {
-    title: "Embedded Systems",
-    icon: "Cpu",
-    skills: ["Arduino", "ESP32", "Raspberry Pi", "Sensors", "MQTT"],
+    title: "Frameworks",
+    icon: "Code2",
+    skills: ["React", "Node.js", "Express", "Tailwind CSS", "Flutter", "Android Studio"],
   },
   {
     title: "Databases",
@@ -31,8 +27,38 @@ export const skillCategories: SkillCategory[] = [
     skills: ["MongoDB", "MySQL", "SQL", "Oracle"],
   },
   {
-    title: "Tools",
+    title: "Data & IA",
+    icon: "Code2",
+    skills: ["NumPy", "Pandas", "Jupyter", "LLMs", "RAG"],
+  },
+  {
+    title: "DevOps",
     icon: "Wrench",
-    skills: ["Git", "GitHub", "Packet Tracer", "Arduino IDE"],
+    skills: ["Git", "GitHub", "Docker"],
+  },
+  {
+    title: "Tech & Others",
+    icon: "Wrench",
+    skills: ["IOT", "Packet Tracer", "Arduino IDE", "Kali Linux", "LaTeX", "StarUML"],
   },
 ];
+
+export const techCategories = skillCategories.map((category) => category.title);
+
+const uniqueTechnologies = new Map<string, Tech>();
+
+for (const category of skillCategories) {
+  for (const name of category.skills) {
+    const key = name.trim().toLowerCase();
+
+    if (!uniqueTechnologies.has(key)) {
+      uniqueTechnologies.set(key, {
+        name,
+        kind: category.title,
+        category: category.title,
+      });
+    }
+  }
+}
+
+export const technologies = [...uniqueTechnologies.values()];

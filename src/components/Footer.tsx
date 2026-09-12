@@ -6,8 +6,7 @@ function FooterImpl() {
     <footer className="border-t border-border/60 bg-background/60 py-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row">
         <p className="font-mono text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Hadil Fekih — built with{" "}
-          <Heart className="inline text-cyan" size={12} /> using React & TypeScript
+          © {new Date().getFullYear()} Hadil Fekih 
         </p>
         <div className="flex items-center gap-3">
           <a

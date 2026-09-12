@@ -1,5 +1,6 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
+import { CinematicHeading } from "./CinematicHeading";
 
 type Props = {
   eyebrow?: string;
@@ -9,32 +10,50 @@ type Props = {
 };
 
 function SectionTitleImpl({ eyebrow, title, description, align = "center" }: Props) {
+  const isCentered = align === "center";
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className={align === "center" ? "text-center" : "text-left"}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className={isCentered ? "text-center" : "text-left"}
     >
       {eyebrow ? (
-        <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-border/60 bg-surface/60 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-cyan">
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan" />
-          {eyebrow}
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className={`mb-3 flex items-center gap-3 ${isCentered ? "justify-center" : "justify-start"}`}
+        >
+          <span className="font-mono text-[10px] uppercase tracking-widest text-primary sm:text-xs sm:tracking-[0.28em]">
+            {eyebrow}
+          </span>
+          <span className="h-px w-16 bg-gradient-to-r from-primary/70 to-transparent" />
+        </motion.div>
       ) : null}
-      <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-        <span className="text-gradient">{title}</span>
-      </h2>
+
+      <CinematicHeading
+        text={title}
+        className={`text-xl leading-tight sm:text-3xl md:text-4xl lg:text-5xl ${
+          isCentered ? "" : "max-w-3xl"
+        }`}
+      />
+
       {description ? (
-        <p
-          className={
-            "mt-4 text-base text-muted-foreground sm:text-lg " +
-            (align === "center" ? "mx-auto max-w-2xl" : "max-w-2xl")
-          }
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className={`mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg ${
+            isCentered ? "mx-auto max-w-2xl" : "max-w-2xl"
+          }`}
         >
           {description}
-        </p>
+        </motion.p>
       ) : null}
     </motion.div>
   );

@@ -3,7 +3,8 @@ export type Project = {
   name: string;
   description: string;
   technologies: string[];
-  category: "Mobile" | "IoT" | "Web";
+  category: ("Mobile" | "IoT" | "Web" | "AI")[];
+  preview?: string;
   demo?: string;
   github?: string;
   caseStudy?: string;
@@ -16,14 +17,14 @@ export const projects: Project[] = [
     description:
       "SafeTrack is a smart monitoring and protection mobile application designed to improve user safety through real-time location tracking, emergency alerts, and intelligent assistance features.",
     technologies: ["Flutter", "Node.js", "MongoDB", "AI"],
-    category: "Mobile",
-    demo: "#",
+    category: ["Mobile", "Web", "AI"],
+    preview: "/video/SafeTrack%20-%20Google%20Chrome%202026-05-26%2023-08-14.mp4",
+    demo: "/video/safetrack-mobile.mp4",
     github: "#",
-    caseStudy: "#",
   },
   {
     id: "lingeconnect",
-    name: "LingeConnect",
+    name: "Chrita.tn",
     description:
       "LingeConnect is an IoT-based smart laundry system that automatically protects clothes from weather conditions using sensors and connected devices.",
     technologies: [
@@ -36,20 +37,18 @@ export const projects: Project[] = [
       "Rain Sensor",
       "Servo Motor",
     ],
-    category: "IoT",
-    demo: "#",
-    github: "#",
-    caseStudy: "#",
+    category: ["IoT", "Web"],
+    preview:"/video/chritademo.mp4",
+    demo: "https://chrita-tn.vercel.app ",
+    github: "https://github.com/Hadil-fk/chrita.tn",
   },
   {
-    id: "memora",
-    name: "Memora",
-    description:
-      "Memora is a web-based flashcard learning platform designed to improve digital learning experiences.",
-    technologies: ["HTML", "CSS", "JavaScript", "PHP", "SQL"],
-    category: "Web",
-    demo: "#",
-    github: "#",
-    caseStudy: "#",
-  },
+  id: "portfolio",
+  name: "Personal Portfolio",
+  category: ["Web"],
+  description: "A cinematic, circuit-board themed portfolio built with React, TypeScript, and Framer Motion — featuring boot-sequence animations, 3D carousels, and interactive project showcases.",
+  technologies: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+  demo: "https://your-portfolio-url.com",
+  github: "https://github.com/your-username/portfolio-repo",
+}
 ];

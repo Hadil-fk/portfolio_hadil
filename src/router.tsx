@@ -3,6 +3,10 @@ import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
+  if (typeof window !== "undefined") {
+    window.history.scrollRestoration = "manual";
+  }
+
   const queryClient = new QueryClient();
 
   const router = createRouter({

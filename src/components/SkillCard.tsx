@@ -1,22 +1,14 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
-import {
-  Code2,
-  Globe,
-  Smartphone,
-  Cpu,
-  Database,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import { Code2, Database, GitBranch, Palette, Server, Wrench, type LucideIcon } from "lucide-react";
 import type { SkillCategory } from "../data/skills";
 
 const iconMap: Record<SkillCategory["icon"], LucideIcon> = {
   Code2,
-  Globe,
-  Smartphone,
-  Cpu,
   Database,
+  GitBranch,
+  Palette,
+  Server,
   Wrench,
 };
 
