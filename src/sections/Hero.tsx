@@ -10,7 +10,7 @@ const flickerVariants = {
   hidden: { opacity: 0.9 },
   visible: {
     opacity: [0.9, 1, 0.92, 1],
-    transition: { duration: 0.45, ease: "easeOut" },
+    transition: { duration: 0.9, ease: "easeOut" },
   },
 };
 
@@ -21,9 +21,9 @@ const nameVariants = {
     opacity: 1,
     textShadow: ["0 0 0 transparent", "0 0 18px var(--cyan-glow)", "0 0 0 transparent"],
     transition: {
-      clipPath: { duration: 0.45, delay: 0.1, ease: "easeOut" },
-      opacity: { duration: 0.45, delay: 0.1, ease: "easeOut" },
-      textShadow: { duration: 0.28, delay: 0.55, ease: "easeOut" },
+      clipPath: { duration: 0.8, delay: 0.2, ease: "easeOut" },
+      opacity: { duration: 0.8, delay: 0.2, ease: "easeOut" },
+      textShadow: { duration: 0.55, delay: 0.8, ease: "easeOut" },
     },
   },
 };
@@ -31,7 +31,7 @@ const nameVariants = {
 const descriptionVariants = {
   hidden: {},
   visible: {
-    transition: { delayChildren: 0.55, staggerChildren: 0.04 },
+    transition: { delayChildren: 0.9, staggerChildren: 0.06 },
   },
 };
 
@@ -41,7 +41,7 @@ const wordVariants = {
     opacity: 1,
     filter: "blur(0px)",
     y: 0,
-    transition: { duration: 0.32, ease: "easeOut" },
+    transition: { duration: 0.5, ease: "easeOut" },
   },
 };
 
@@ -52,16 +52,16 @@ const photoVariants = {
     opacity: 1,
     boxShadow: "var(--shadow-glow)",
     transition: {
-      clipPath: { duration: 0.55, delay: 0.7, ease: "easeOut" },
-      opacity: { duration: 0.35, delay: 0.7, ease: "easeOut" },
-      boxShadow: { duration: 0.55, delay: 0.7, ease: "easeOut" },
+      clipPath: { duration: 0.9, delay: 1.0, ease: "easeOut" },
+      opacity: { duration: 0.6, delay: 1.0, ease: "easeOut" },
+      boxShadow: { duration: 0.9, delay: 1.0, ease: "easeOut" },
     },
   },
 };
 
 const ctaVariants = {
   hidden: { opacity: 0, y: 12 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.45, delay: 1.2, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 1.45, ease: "easeOut" } },
 };
 
 function WordReveal({ text, className = "" }: { text: string; className?: string }) {
@@ -118,6 +118,7 @@ function HeroImpl({ bootComplete: bootCompleteProp = true }: HeroProps) {
         variants={flickerVariants}
         initial="hidden"
         animate={bootComplete ? "visible" : "hidden"}
+        transition={{ duration: 0.4, delay: 0.2 }}
         className="relative mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"
       >
         <div>
@@ -150,13 +151,14 @@ function HeroImpl({ bootComplete: bootCompleteProp = true }: HeroProps) {
                 className="mt-4 text-lg text-foreground/90 sm:text-xl"
               >
                 <WordReveal text="Full-Stack" /> <WordReveal text="Developer" /> {" · "}
-                <WordReveal text="Web" className="text-cyan" />{" "}
-                <WordReveal text="&" className="text-cyan" />{" "}
-                <WordReveal text="Mobile" className="text-cyan" /> {" · "}
                 <WordReveal text="IoT" className="text-cyan" />{" "}
                 <WordReveal text="&" className="text-cyan" />{" "}
                 <WordReveal text="Embedded" className="text-cyan" />{" "}
                 <WordReveal text="Systems" className="text-cyan" />
+                <br />
+                <WordReveal text="AI " className="text-cyan" />{" "}
+                <WordReveal text="&" className="text-cyan" />{" "}
+                <WordReveal text="Data Analysis Research Student" className="text-cyan" />  
               </motion.p>
 
               <motion.p
@@ -165,7 +167,7 @@ function HeroImpl({ bootComplete: bootCompleteProp = true }: HeroProps) {
                 animate={bootComplete ? "visible" : "hidden"}
                 className="mt-4 max-w-xl text-base text-muted-foreground"
               >
-                {"I develop software applications and embedded solutions while exploring innovative technologies that bridge code and hardware."
+                {"I transform ideas into practical digital solutions, developing web and mobile applications while exploring IoT, embedded systems, and Artificial Intelligence. Driven by curiosity and innovation, I enjoy connecting software, hardware, and data to create meaningful real world experiences."
                   .split(" ")
                   .map((word, index) => (
                     <span key={`${word}-${index}`}>
@@ -216,7 +218,7 @@ function HeroImpl({ bootComplete: bootCompleteProp = true }: HeroProps) {
             className="relative flex h-56 w-56 shrink-0 items-center justify-center overflow-hidden rounded-full border border-cyan/30 bg-surface shadow-card glow-ring [transform-style:preserve-3d] sm:h-64 sm:w-64 lg:h-72 lg:w-72"
           >
             <img
-              src="/hadilph.jpg"
+              src="/hadilph.png"
               alt="Hadil Fekih"
               className="h-full w-full object-cover object-center"
               loading="eager"

@@ -5,13 +5,15 @@ import { CertificationCard, type Certification } from "../components/Certificati
 
 const certifications: Certification[] = [
   {
-    file: "claude101certif.pdf",
+    file: "claude101certif.png",
+    pdf: "/certifications/claude101certif.pdf",
     name: "Claude 101 Certification",
     organization: "Anthropic",
     date: "Aug. 31, 2026",
   },
   {
-    file: "claudeCodeCertif.pdf",
+    file: "claudeCodeCertif.png",
+    pdf: "/certifications/claudeCodeCertif.pdf",
     name: "Claude Code Certification",
     organization: "Anthropic",
     date: "Sept. 2, 2026",
@@ -34,6 +36,14 @@ const certifications: Certification[] = [
     organization: "AIESEC",
     date: "Aug. 12, 2025",
   },
+  {
+    file: "nvidiacertif.png",
+    pdf: "/certifications/nvidiacertif.pdf",
+    name: "Fundamentals of Deep Learning",
+    organization: "NVIDIA",
+    date: "Nov. 14, 2026",
+  },
+
 ];
 
 function AchievementsImpl() {
@@ -41,6 +51,7 @@ function AchievementsImpl() {
   const animationRef = useRef<ReturnType<typeof animate> | null>(null);
   const isHoveredRef = useRef(false);
   const isFocusedRef = useRef(false);
+  const hasStartedRef = useRef(false);
   const x = useMotionValue(0);
   const certificationSets = [certifications, certifications];
 
@@ -49,8 +60,12 @@ function AchievementsImpl() {
     if (!loopDistance) return;
 
     animationRef.current?.stop();
+    if (!hasStartedRef.current) {
+      x.set(-loopDistance);
+      hasStartedRef.current = true;
+    }
     const currentX = x.get();
-    animationRef.current = animate(x, [currentX, currentX - loopDistance], {
+    animationRef.current = animate(x, [currentX, currentX + loopDistance], {
       duration: 32,
       ease: "linear",
       repeat: Infinity,

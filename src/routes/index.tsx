@@ -11,6 +11,7 @@ import { Skills } from "../sections/Skills";
 
 // Below-the-fold sections are code-split to keep initial JS lean.
 const Projects = lazy(() => import("../sections/Projects").then((m) => ({ default: m.Projects })));
+const Experience = lazy(() => import("../sections/DevelopmentProcess").then((m) => ({ default: m.Experience })));
 const Achievements = lazy(() =>
   import("../sections/Achievements").then((m) => ({ default: m.Achievements })),
 );
@@ -73,6 +74,9 @@ function Portfolio() {
             <Skills />
             <Suspense fallback={sectionFallback}>
               <Projects />
+            </Suspense>
+            <Suspense fallback={sectionFallback}>
+              <Experience />
             </Suspense>
             <Suspense fallback={sectionFallback}>
               <Achievements />

@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { CalendarDays, GraduationCap, MapPin, Sparkles } from "lucide-react";
+import { CalendarDays, GraduationCap, MapPin, Sparkles, BrainCircuit } from "lucide-react";
 import { motion } from "framer-motion";
 import { SectionTitle } from "../components/SectionTitle";
 
@@ -7,6 +7,11 @@ const facts = [
   { icon: GraduationCap, label: "Education", value: "Licence in Computer Systems" },
   { icon: MapPin, label: "Institution", value: "ISITCom Sousse" },
   { icon: CalendarDays, label: "Graduation", value: "2025 / 2026" },
+  {
+    icon: BrainCircuit,
+    label: "Current Focus",
+    value: "AI & Data Analysis Research",
+  },
 ];
 
 function AboutImpl() {
@@ -18,8 +23,8 @@ function AboutImpl() {
       <div className="relative mx-auto max-w-6xl px-4">
         <SectionTitle
           eyebrow="About Me"
-          title="Curious. Practical. Always Building."
-          description="A Computer Systems graduate with a passion for technology, learning, and turning ideas into real-world projects."
+          title="Curious Mind. Creative Approach. Continuous Growth."
+          description="With a background in Computer Systems, I combine hands on development experience with a growing research interest in Artificial Intelligence and Data Analysis."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-stretch">
@@ -36,14 +41,22 @@ function AboutImpl() {
               <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan/30 bg-cyan/10 text-cyan">
                 <Sparkles size={19} />
               </div>
+                <p className="mt-6 max-w-2xl text-base font-medium leading-relaxed text-foreground sm:text-lg">
+                  My journey in technology is driven by curiosity and a
+                  passion for continuous learning. From developing web and
+                  mobile applications to exploring IoT and embedded systems,
+                  I enjoy turning ideas into practical solutions.
+                </p>
 
-              <p className="mt-8 max-w-2xl text-xl font-medium leading-relaxed text-foreground sm:text-2xl">
-                I enjoy learning by building, experimenting with new technologies, and turning
-                ideas into practical projects.
-              </p>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+                  Currently, I'm expanding my knowledge through research
+                  in Artificial Intelligence and Data Analysis, exploring
+                  how intelligent technologies can solve real-world
+                  problems and create meaningful impact.
+                </p>
 
               <div className="mt-8 flex flex-wrap gap-2">
-                {["Learn", "Experiment", "Build"].map((item) => (
+                {["Development", "Research", "Innovation"].map((item) => (
                   <span
                     key={item}
                     className="rounded-md border border-border bg-background/35 px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-muted-foreground"

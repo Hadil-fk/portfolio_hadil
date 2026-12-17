@@ -22,14 +22,14 @@ const photos: Photo[] = [
     alt: "AIESEC trip recap",
     category: "AIESEC",
     title: "A Journey to Remember",
-    text: "A recap of my AIESEC journey — unforgettable moments, new friendships, and experiences that took me beyond my comfort zone.",
+    text: "A recap of my AIESEC journey unforgettable moments, new friendships, and experiences that took me beyond my comfort zone.",
   },
   {
     src: "/personal/aiesec-2.jpg",
     alt: "At the Pyramids of Giza",
     category: "AIESEC",
     title: "Standing Before the Pyramids",
-    text: "One of the most iconic moments of the trip — discovering the Pyramids of Giza and experiencing Egypt beyond the screen.",
+    text: "One of the most iconic moments of the trip discovering the Pyramids of Giza and experiencing Egypt beyond the screen.",
   },
   {
     src: "/personal/aiesec-3.jpg",
@@ -43,7 +43,7 @@ const photos: Photo[] = [
     alt: "Sunset with the Pyramids",
     category: "AIESEC",
     title: "Sunset Over the Pyramids",
-    text: "A quiet moment watching the sunset with the Pyramids in the background — one of those views that stays with you.",
+    text: "A quiet moment watching the sunset with the Pyramids in the background one of those views that stays with you.",
   },
   
   {
@@ -66,14 +66,14 @@ const photos: Photo[] = [
     alt: "At Info Night",
     category: "Hackathons",
     title: "Info Night",
-    text: "A memorable moment at Info Night — connecting with the community and sharing the excitement around technology.",
+    text: "A memorable moment at Info Night connecting with the community and sharing the excitement around technology.",
   },
   {
     src: "/personal/info-night2.jpg",
     alt: "With my friend at Info Night",
     category: "Hackathons",
     title: "Building Memories Together",
-    text: "Sharing the Info Night experience with a friend — good conversations, new ideas, and a great night together.",
+    text: "Sharing the Info Night experience with a friend good conversations, new ideas, and a great night together.",
   },
   {
     src: "/personal/life-1.mp4",
@@ -81,7 +81,7 @@ const photos: Photo[] = [
     alt: "Moments with friends",
     category: "Life",
     title: "Good Times, Good People",
-    text: "A little collection of moments with friends — laughter, spontaneous memories, and the people who make life more fun.",
+    text: "A little collection of moments with friends laughter, spontaneous memories, and the people who make life more fun.",
   },
   {
     src: "/personal/life-2.jpg",
@@ -95,7 +95,36 @@ const photos: Photo[] = [
     alt: "Graduation day with friends",
     category: "Life",
     title: "A New Chapter",
-    text: "Graduation day — celebrating the end of one chapter and the beginning of everything that comes next, surrounded by friends.",
+    text: "Graduation day celebrating the end of one chapter and the beginning of everything that comes next, surrounded by friends.",
+  },
+  {
+  src: "/personal/nuit_team.jpg",
+  alt: "With the Ragnarok team at Nuit de l'Info",
+  category: "Hackathons",
+  title: "Nuit de l'Info Team Ragnarok",
+  text: "An unforgettable competition organized by ISITCOM, taking on the Nuit de l'Info challenge with Team Ragnarok. Collaborating, sharing ideas, and pushing our creativity as a team.",
+  },
+  {
+  src: "/personal/nuit_2026.jpg",
+  alt: "My development setup during Nuit de l'Info",
+  category: "Hackathons",
+  title: "Coding Under Pressure",
+  text: "My workspace during Nuit de l'Info, where I contributed as a Web Developer for Team Ragnarok  turning ideas into features and building our solution under competition pressure.",
+  }
+,
+  {
+    src: "/personal/isitaiclub.jpeg",
+    alt: "ISITAI Club team",
+    category: "Life",
+    title: "The ISITAI Team",
+    text: "Proud to be part of the ISITAI Club family at ISITCOM working together, sharing ideas, and creating memorable experiences as a team.",
+  },
+  {
+    src: "/personal/isitai.jpeg",
+    alt: "My involvement in ISITAI Club",
+    category: "Life",
+    title: "Beyond the Classroom",
+    text: "My journey with ISITAI Club as an Event Manager taking initiative, organizing activities, collaborating with others, and contributing to student life.",
   },
 ];
 

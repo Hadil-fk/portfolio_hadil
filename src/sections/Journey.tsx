@@ -23,7 +23,7 @@ const expertise: Expertise[] = [
   number: "01",
   title: "Web & Mobile Development",
   description:
-    "Creating modern web and mobile applications with responsive interfaces, robust backends, REST APIs, authentication, and database integration using modern development technologies.",
+    "Building responsive web and mobile applications, combining intuitive interfaces with robust backend services, REST APIs, authentication, and database integration.",
   icon: Code2,
   visual: "stack",
   tags: ["React", "Flutter", "Node.js"],
@@ -32,28 +32,27 @@ const expertise: Expertise[] = [
     number: "02",
     title: "AI & Intelligent Applications",
     description:
-      "Integrating AI into applications through LLMs, Generative AI, NLP, RAG, and machine learning to create intelligent and data-driven experiences.",
-    icon: BrainCircuit,
+    "Exploring Artificial Intelligence, machine learning, and data analysis through research and experimentation, with an interest in developing intelligent, data-driven applications.",    icon: BrainCircuit,
     visual: "neural",
-    tags: ["LLMs", "RAG", "NLP"],
+    tags: ["Machine Learning","Data Analysis","Generative AI"],
   },
   {
     number: "03",
     title: "IoT & Embedded Systems",
     description:
-      "Designing connected systems using ESP32, Arduino, sensors, and MQTT, enabling real-time communication between physical devices and digital platforms.",
+      "Developing connected systems using microcontrollers, sensors, and communication protocols to enable interaction between physical devices and digital applications.",
     icon: Cpu,
     visual: "iot",
     tags: ["ESP32", "MQTT", "Sensors"],
   },
   {
     number: "04",
-    title: "End-to-End Solutions",
+    title: "System Integration & Architecture",
     description:
-      "Connecting frontend, backend, databases, AI, and hardware into complete solutions - turning ideas into functional, scalable, and connected products.",
+      "Bringing software, databases, APIs, AI capabilities, and hardware together to develop cohesive solutions where different technologies work seamlessly.",
     icon: Network,
     visual: "system",
-    tags: ["Frontend", "AI", "Hardware"],
+    tags: ["REST APIs", "Databases", "System Integration"],
   },
 ];
 
@@ -234,8 +233,8 @@ function JourneyImpl() {
       <div className="relative mx-auto max-w-6xl px-4">
         <SectionTitle
           eyebrow="My Expertise"
-          title="Building Digital Solutions That Connect, Think & Scale"
-          description="I combine full-stack development, AI, and IoT to design and build modern digital solutions that connect users, data, and intelligent systems."
+          title="From Development to Intelligent Technologies"
+          description="Exploring the intersection of full stack development, Artificial Intelligence, and IoT to build practical applications and connected solutions."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">

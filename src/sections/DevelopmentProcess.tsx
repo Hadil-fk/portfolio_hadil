@@ -1,63 +1,122 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
-import {
-  Lightbulb,
-  LayoutTemplate,
-  Code,
-  TestTube2,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react";
+import { BriefcaseBusiness, Globe2, UsersRound, type LucideIcon } from "lucide-react";
 import { SectionTitle } from "../components/SectionTitle";
 
-type Step = { title: string; description: string; icon: LucideIcon };
+type Experience = {
+  role: string;
+  organization: string;
+  dates: string;
+  logo?: string;
+  category: "Professional experience" | "Volunteering" | "Leadership";
+  description: string;
+  icon: LucideIcon;
+};
 
-const steps: Step[] = [
-  { title: "Idea & Research", description: "Frame the problem, study constraints, sketch the concept.", icon: Lightbulb },
-  { title: "System Design", description: "Architecture, data flow, hardware & software boundaries.", icon: LayoutTemplate },
-  { title: "Development", description: "Write clean, typed, testable code — firmware to UI.", icon: Code },
-  { title: "Testing", description: "Real-world validation, edge cases, performance checks.", icon: TestTube2 },
-  { title: "Improvement", description: "Iterate on feedback, refactor, harden and ship.", icon: Sparkles },
+const experiences: Experience[] = [
+  {
+    role: "Event Manager",
+    organization: "ISITAI Club — ISITCOM",
+    dates: "01/10/2026 – Present",
+    logo: "/isitailogo.png",
+    category: "Leadership",
+    description:
+      "Experience in event planning, organization, coordination, teamwork, and leadership.",
+    icon: UsersRound,
+  },
+  {
+    role: "PFE Intern",
+    organization: "SOTUPUB",
+    dates: "01/02/2026 – 31/05/2026",
+    logo: "/sotupublogo.jpg",
+    category: "Professional experience",
+    description:
+      "Final-year graduation internship with professional development, technical contributions, and real-world project experience.",
+    icon: BriefcaseBusiness,
+  },
+  {
+    role: "Web Designer — Volunteer Intern",
+    organization: "AIESEC",
+    dates: "01/07/2025 – 15/08/2025",
+    logo: "/aiseclogo.png",
+    category: "Volunteering",
+    description:
+      "International volunteering experience focused on web design, collaboration, and cross-cultural teamwork.",
+    icon: Globe2,
+  }
 ];
 
-function DevelopmentProcessImpl() {
+function ExperienceImpl() {
   return (
-    <section id="process" className="relative py-24 sm:py-28">
+    <section id="experience" className="relative py-24 sm:py-28">
       <div className="mx-auto max-w-6xl px-4">
         <SectionTitle
-          eyebrow="Process"
-          title="How I take an idea to a working system"
-          description="A repeatable loop between design, code, and validation."
+          eyebrow="Experience"
+          title="Experience & Leadership"
+          description="Professional, volunteer, and leadership experiences that shaped my work."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-5">
-          {steps.map((s, i) => (
-            <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
-              className="glass relative rounded-2xl p-5"
-            >
-              <div className="flex items-center justify-between">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-cyan/30 bg-cyan/10 text-cyan">
-                  <s.icon size={18} />
-                </div>
-                <span className="font-mono text-xs text-muted-foreground">
-                  0{i + 1}
-                </span>
-              </div>
-              <h3 className="mt-4 text-sm font-semibold">{s.title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                {s.description}
-              </p>
-            </motion.div>
-          ))}
+        <div className="relative mx-auto mt-12 max-w-4xl">
+          <div className="absolute bottom-8 left-5 top-8 w-px bg-gradient-to-b from-cyan/0 via-cyan/40 to-cyan/0 sm:left-7" />
+          <div className="space-y-5 sm:space-y-7">
+            {experiences.map((experience, index) => {
+              const Icon = experience.icon;
+              return (
+                <motion.article
+                  key={experience.organization}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.5, delay: index * 0.08, ease: "easeOut" }}
+                  className="group relative pl-12 sm:pl-16"
+                >
+                  <span className="absolute left-0 top-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-cyan/40 bg-background text-cyan shadow-[0_0_22px_-8px_var(--cyan-glow)] sm:left-2 sm:h-11 sm:w-11">
+                    <Icon size={18} />
+                  </span>
+                  <div className="glass rounded-2xl border border-border/70 p-5 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-cyan/40 group-hover:shadow-[0_18px_50px_-30px_var(--cyan-glow)] sm:p-6">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="flex items-start gap-4">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-cyan/25 bg-background/70 p-1.5 sm:h-14 sm:w-14">
+                          {experience.logo ? (
+                            <img
+                              src={experience.logo}
+                              alt={`${experience.organization} logo`}
+                              className="h-full w-full object-contain"
+                            />
+                          ) : (
+                            <span
+                              aria-label={`${experience.organization} monogram`}
+                              className="px-1 text-center font-mono text-[10px] font-semibold tracking-wide text-cyan sm:text-xs"
+                            >
+                            </span>
+                          )}
+                        </div>
+                        <div>
+                          <span className="inline-flex rounded-full border border-cyan/25 bg-cyan/5 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-cyan sm:text-[10px]">
+                            {experience.category}
+                          </span>
+                          <h3 className="mt-2 text-base font-semibold text-foreground sm:text-lg">
+                            {experience.role}
+                          </h3>
+                          <p className="mt-1 text-sm text-cyan">{experience.organization}</p>
+                        </div>
+                      </div>
+                      <span className="pl-16 font-mono text-[10px] uppercase tracking-wider text-muted-foreground sm:pl-0 sm:pt-1">
+                        {experience.dates}
+                      </span>
+                    </div>
+                    <p className="mt-4 pl-16 text-sm leading-relaxed text-muted-foreground sm:pl-[4.5rem]">
+                      {experience.description}
+                    </p>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-export const DevelopmentProcess = memo(DevelopmentProcessImpl);
+export const Experience = memo(ExperienceImpl);
